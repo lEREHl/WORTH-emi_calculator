@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORTH — Loan EMI Calculator</title>
+  <meta name="description" content="WORTH — Know what you're committing to. Calculate your monthly loan EMI, total interest payable, and principal vs. interest breakdown with clarity.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="WORTH Home">
+        <span class="brand-wordmark">WORTH</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-label">FINANCIAL PLANNING</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#calculator" class="nav-link">Loan Calculator</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Know what you&rsquo;re committing to.</p>
+        <h1 class="hero-title">A clearer way to plan your finances.</h1>
+        <p class="hero-subtitle">
+          Understand your loan before you commit. Calculate your monthly EMI in seconds.
+        </p>
+      </div>
+    </section>
+
+    <section id="calculator" class="calculator-section" aria-labelledby="calculator-heading">
+      <div class="container">
+        <div class="calculator-grid">
+          <!-- Left Column: Loan Details -->
+          <div class="card card-inputs">
+            <div class="card-header">
+              <p class="section-kicker">Loan Parameters</p>
+              <h2 id="calculator-heading" class="card-title">Loan Details</h2>
+              <p class="card-description">
+                Enter your principal amount, annual interest rate, and repayment tenure.
+              </p>
+            </div>
+
+            <form id="emi-form" class="emi-form" novalidate>
+              <!-- Loan Amount -->
+              <div class="form-group" id="group-amount">
+                <label for="loan-amount" class="field-label">Loan Amount</label>
+                <div class="input-shell">
+                  <span class="input-affix input-prefix" aria-hidden="true">&#8377;</span>
+                  <input
+                    type="text"
+                    id="loan-amount"
+                    name="loanAmount"
+                    class="form-input"
+                    inputmode="decimal"
+                    placeholder="10,00,000"
+                    autocomplete="off"
+                    aria-describedby="loan-amount-error"
+                  >
+                </div>
+                <p class="field-error" id="loan-amount-error" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Annual Interest Rate -->
+              <div class="form-group" id="group-rate">
+                <label for="interest-rate" class="field-label">Annual Interest Rate</label>
+                <div class="input-shell">
+                  <input
+                    type="text"
+                    id="interest-rate"
+                    name="interestRate"
+                    class="form-input"
+                    inputmode="decimal"
+                    placeholder="8.5"
+                    autocomplete="off"
+                    aria-describedby="interest-rate-error"
+                  >
+                  <span class="input-affix input-suffix" aria-hidden="true">%</span>
+                </div>
+                <p class="field-error" id="interest-rate-error" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Loan Tenure -->
+              <div class="form-group" id="group-tenure">
+                <div class="label-row">
+                  <label for="loan-tenure" class="field-label">Loan Tenure</label>
+                  <span class="field-hint" id="tenure-hint">Repayment duration</span>
+                </div>
+                <div class="tenure-row">
+                  <div class="input-shell tenure-input-shell">
+                    <input
+                      type="text"
+                      id="loan-tenure"
+                      name="loanTenure"
+                      class="form-input"
+                      inputmode="decimal"
+                      placeholder="20"
+                      autocomplete="off"
+                      aria-describedby="loan-tenure-error"
+                    >
+                  </div>
+                  <div class="tenure-toggle" role="group" aria-label="Tenure unit">
+                    <button
+                      type="button"
+                      class="unit-btn is-active"
+                      data-unit="years"
+                      aria-pressed="true"
+                    >
+                      Years
+                    </button>
+                    <button
+                      type="button"
+                      class="unit-btn"
+                      data-unit="months"
+                      aria-pressed="false"
+                    >
+                      Months
+                    </button>
+                  </div>
+                </div>
+                <p class="field-error" id="loan-tenure-error" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Actions -->
+              <div class="form-actions">
+                <button type="submit" id="calculate-btn" class="btn btn-primary">
+                  Calculate EMI
+                </button>
+                <button type="button" id="reset-btn" class="btn btn-secondary">
+                  Reset
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: EMI Results -->
+          <div class="card card-results" aria-live="polite">
+            <!-- Empty State -->
+            <div id="results-empty" class="results-empty">
+              <div class="empty-emblem" aria-hidden="true">
+                <span class="empty-rupee">&#8377;</span>
+              </div>
+              <p class="section-kicker">Repayment Summary</p>
+              <h2 class="empty-title">Your breakdown will appear here</h2>
+              <p class="empty-text">
+                Enter your loan amount, interest rate, and tenure on the left, then select
+                <strong>Calculate EMI</strong> to review your monthly instalment and total cost of borrowing.
+              </p>
+              <div class="empty-checklist">
+                <div class="empty-item">
+                  <span class="empty-dot" aria-hidden="true"></span>
+                  <span>Exact monthly EMI</span>
+                </div>
+                <div class="empty-item">
+                  <span class="empty-dot" aria-hidden="true"></span>
+                  <span>Total interest payable</span>
+                </div>
+                <div class="empty-item">
+                  <span class="empty-dot" aria-hidden="true"></span>
+                  <span>Principal vs. interest ratio</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Calculated Results State -->
+            <div id="results-content" class="results-content" hidden>
+              <div class="results-top">
+                <p class="section-kicker">Estimated Monthly Commitment</p>
+                <div class="emi-hero">
+                  <span class="emi-label">Monthly EMI</span>
+                  <p class="emi-value" id="result-emi">&#8377;0.00</p>
+                </div>
+                <p class="emi-meta" id="result-meta"></p>
+              </div>
+
+              <div class="results-divider" aria-hidden="true"></div>
+
+              <dl class="metrics-grid">
+                <div class="metric-item">
+                  <dt class="metric-label">Total Principal</dt>
+                  <dd class="metric-value" id="result-principal">&#8377;0.00</dd>
+                </div>
+                <div class="metric-item">
+                  <dt class="metric-label">Total Interest Payable</dt>
+                  <dd class="metric-value metric-value-accent" id="result-interest">&#8377;0.00</dd>
+                </div>
+                <div class="metric-item metric-item-total">
+                  <dt class="metric-label">Total Repayment Amount</dt>
+                  <dd class="metric-value metric-value-total" id="result-total">&#8377;0.00</dd>
+                </div>
+              </dl>
+
+              <!-- Principal vs Interest Breakdown -->
+              <div class="breakdown-panel">
+                <div class="breakdown-header">
+                  <h3 class="breakdown-title">Principal vs. Interest Breakdown</h3>
+                  <span class="breakdown-subtitle" id="breakdown-ratio"></span>
+                </div>
+
+                <div
+                  class="breakdown-bar"
+                  role="img"
+                  id="breakdown-bar"
+                  aria-label="Principal versus interest proportion bar"
+                >
+                  <div class="bar-segment bar-principal" id="bar-principal"></div>
+                  <div class="bar-segment bar-interest" id="bar-interest"></div>
+                </div>
+
+                <div class="breakdown-legend">
+                  <div class="legend-item">
+                    <span class="legend-swatch swatch-principal" aria-hidden="true"></span>
+                    <div class="legend-text">
+                      <span class="legend-name">Principal</span>
+                      <span class="legend-percent" id="legend-principal-pct">0.0%</span>
+                    </div>
+                  </div>
+                  <div class="legend-item legend-item-right">
+                    <span class="legend-swatch swatch-interest" aria-hidden="true"></span>
+                    <div class="legend-text">
+                      <span class="legend-name">Interest</span>
+                      <span class="legend-percent" id="legend-interest-pct">0.0%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-shell">
+          <div class="about-intro">
+            <p class="section-kicker">About WORTH</p>
+            <h2 id="about-heading" class="about-title">
+              Transparent math, designed for thoughtful borrowing.
+            </h2>
+          </div>
+
+          <div class="about-grid">
+            <article class="about-item">
+              <h3 class="about-item-title">Reducing-Balance Formula</h3>
+              <p class="about-item-text">
+                WORTH computes your Equated Monthly Instalment using the standard reducing-balance formula:
+              </p>
+              <div
+                class="formula-block"
+                role="math"
+                aria-label="EMI equals P times r times open parenthesis 1 plus r close parenthesis to the power of n, divided by open parenthesis 1 plus r close parenthesis to the power of n minus 1"
+              >
+                <span class="formula-lhs">EMI</span>
+                <span class="formula-op" aria-hidden="true">=</span>
+                <span class="formula-fraction">
+                  <span class="formula-num">
+                    <var class="math-var">P</var>
+                    <span class="math-op">&times;</span>
+                    <var class="math-var">r</var>
+                    <span class="math-op">&times;</span>
+                    <span class="math-group">(1 <span class="math-op">+</span> <var class="math-var">r</var>)<sup class="math-sup"><var>n</var></sup></span>
+                  </span>
+                  <span class="formula-bar" aria-hidden="true"></span>
+                  <span class="formula-den">
+                    <span class="math-group">(1 <span class="math-op">+</span> <var class="math-var">r</var>)<sup class="math-sup"><var>n</var></sup></span>
+                    <span class="math-op">&minus;</span>
+                    <span>1</span>
+                  </span>
+                </span>
+              </div>
+              <p class="about-item-text">
+                where <var class="math-var">r</var> is the monthly rate and <var class="math-var">n</var> is total months.
+              </p>
+            </article>
+
+            <article class="about-item">
+              <h3 class="about-item-title">Zero-Interest Support</h3>
+              <p class="about-item-text">
+                For 0% interest financing, WORTH divides your principal evenly across the total number of monthly instalments so you see the exact monthly outflow without distortion.
+              </p>
+            </article>
+
+            <article class="about-item">
+              <h3 class="about-item-title">Clarity Over Clutter</h3>
+              <p class="about-item-text">
+                No hidden assumptions or noisy charts. Every rupee of principal and interest is formatted cleanly in Indian currency to help you evaluate the true cost of a loan.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">WORTH &mdash; Plan with clarity. Borrow with confidence.</p>
+      <p class="footer-copy">&copy; <span id="current-year">2026</span> WORTH. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
